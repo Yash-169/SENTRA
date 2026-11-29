@@ -1,6 +1,6 @@
 # SENTRA
 
-**Safer journeys, stronger communities.**
+**Safer journeys, stronger communities — Pune Pilot.**
 A women's safety platform for public space, piloted on the Kothrud – Karve Nagar – Deccan corridor in Pune.
 
 Women and gender-diverse commuters report unlit lanes, broken footpaths and isolated stretches. SENTRA turns those reports into informed route choices for the evening walk home, and into a public, time-stamped to-do list that campuses and ward offices are accountable for.
