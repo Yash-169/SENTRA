@@ -53,7 +53,7 @@ Report-only apps fade when nothing visibly changes. SENTRA closes the accountabi
 | Start a journey companion with check-ins and a consent-gated share link | Escalate a repeat cell to PMC Care as a structured complaint in one tap |
 | Find verified help points: helplines, One Stop Centre, hospital, police posts | Simulate repairs in a 3D twin and see the route concern score fall |
 
-## Why it is different
+## Key differentiators
 
 Most safety-map entries are pin-drop apps. SENTRA is built around the specific failure happening in Pune: reports get filed and nothing gets fixed.
 
