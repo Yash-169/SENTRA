@@ -102,7 +102,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 - Skip link, `aria-live` announcements for score changes, keyboard-reachable controls.
 - **Quick Hide**: sidebar button or Esc twice swaps to a plain weather and bus-times screen for shared or watched devices. Esc or double-tap the temperature to return.
 
-## Tech stack
+## Technology stack
 
 | Layer | Choice | Why |
 |---|---|---|
