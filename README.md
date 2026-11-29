@@ -1,13 +1,13 @@
 # SENTRA
 
-**Safer journeys, stronger communities — Pune Pilot.**
-A women's safety platform for public space, piloted along the Kothrud – Karve Nagar – Deccan corridor in Pune.
+**Safer journeys, stronger communities.**
+A women's safety platform for public space, piloted on the Kothrud – Karve Nagar – Deccan corridor in Pune.
 
 Women and gender-diverse commuters report unlit lanes, broken footpaths and isolated stretches. SENTRA turns those reports into informed route choices for the evening walk home, and into a public, time-stamped to-do list that campuses and ward offices are accountable for.
 
 Built for the Nerds Room Impact-Driven Hackathon, problem statement PS 01 (Women · Safety & Public Spaces).
 
-> SENTRA never labels a route as safe. It reports "fewer reported issues", and every screen displays that disclaimer.
+> SENTRA never says a route is safe. It says "fewer reported issues". Every screen carries that disclaimer.
 
 ---
 
@@ -41,7 +41,7 @@ Pune context (press-reported, verify before citing):
 - Residents allege PMC Care complaints get closed without action or feedback.
 - Emergency response exists: 112, 1091, Pune Police Buddy Cop groups. Everyday information and visible accountability do not.
 
-Report-only apps fade when nothing visibly happens after reporting. SENTRA closes that accountability loop.
+Report-only apps fade because nothing visibly happens to the report. SENTRA closes that loop.
 
 ## What SENTRA does
 
@@ -55,7 +55,7 @@ Report-only apps fade when nothing visibly happens after reporting. SENTRA close
 
 ## Why it is different
 
-Most safety-map tools stop at pin drops. SENTRA targets the specific gap observed in Pune: reports get filed without visible follow-through.
+Most safety-map entries are pin-drop apps. SENTRA is built around the specific failure happening in Pune: reports get filed and nothing gets fixed.
 
 1. **Closed-without-action guard.** An institution cannot self-certify a fix. "Mark fixed" moves a report to *Awaiting citizen confirmation*. It stays grey on the map until women who walk there confirm. Two "still broken" taps reopen it and add to a public reopened counter.
 2. **Night-aware scoring.** Lighting and isolated-stretch reports only count between 18:30 and 06:30. A daytime route is not penalised for a night problem, and a 9 pm route is not flattered by daytime data.
@@ -65,7 +65,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 
 ## Features
 
-### Interactive Map (`/map`)
+### Map (`/map`)
 - Preset Pune origins and destinations (MIT-WPU, Cummins, SNDT, Fergusson, Vanaz, Nal Stop, Garware, Deccan). Up to three walking alternatives from OSRM.
 - **Condition Score** ring on each route card with five factor pills: lighting, active areas, accessible transport, step-free footpath, help points. "Prioritise" chips reweight the score.
 - "Leaving at" time picker. Night and day badges.
@@ -77,26 +77,26 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 - **Journey companion**: four checkpoints with Play / Next / Reset, check-in timer (15 s demo mode, 10 min real) with an escalation preview that sends nothing, consent-gated trusted-contact share link with expiry and revoke, text pocket card with 112 / 1091 / 181, and "Navigate in Google Maps" through the route's checkpoints.
 - Demo links: `/map?demo=1`, `/map?demo=1&journey=1`.
 
-### 3D Simulation Twin (`/twin`)
+### Simulation Twin (`/twin`)
 - Interactive 3D corridor (React Three Fiber): campus, metro, roads, lanes, footpaths, 55 streetlights, bus stops, crossings, park, moving bus, pedestrians. Orbit, pan, zoom.
 - Scenarios: Day 14:00, Night 21:00, Low activity 23:15. Each changes lighting, pedestrian count and scoring.
 - 13 clickable hazard assets plus every pole. Status lifecycle: working → reported → acknowledged → awaiting citizen confirmation → repaired, with reopen.
 - Five simulate actions. Before and after route concern score, impact strip, corridor reduction percentage.
 - Three scripted **demo stories** with captions and Auto mode: *A 9 pm walk home*, *Fix the lane*, *Same street, different hour*. Deep links: `/twin?story=walk`, `/twin?story=fix&step=3`, `/twin?story=hour`.
 
-### Verified Help Points (`/help`)
+### Help points (`/help`)
 - Women's helplines, One Stop Centre line, 24×7 hospital, police stations and chowki, NGO helpline. Every entry shows its verification source and last-checked date. Entries without a confirmed address get no map pin. No medical advice anywhere.
 
-### Public Scoreboard (`/scoreboard`)
+### Scoreboard (`/scoreboard`)
 - One card per ward office: resolution rate gauge, open count, median time to action, oldest unresolved, reopened by citizens. Ranked.
 
-### Institution Dashboard (`/dashboard`)
+### Institution dashboard (`/dashboard`)
 - Stats: open, resolved, median time to action, awaiting citizen OK, reopened by citizens.
 - Moderation queue: new reports and re-flagged reports with Approve / Dismiss.
 - Repeat locations ranked for fixing first, with ward name and "Escalate to PMC".
 - Full table with Acknowledge, Mark fixed, Reopen.
 
-### Accessibility & Inclusion
+### Accessibility and inclusion
 - Drawer: text size A− / A / A+, high contrast, reduced motion, step-free route filter, language.
 - English, Hindi, Marathi on every citizen-facing screen.
 - Skip link, `aria-live` announcements for score changes, keyboard-reachable controls.
@@ -118,7 +118,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 | Deploy | Render Blueprint (`render.yaml`) | One web service, health check, free tier |
 | Lint | oxlint | Fast, zero config |
 
-Zero paid APIs. No user accounts required. No external AI APIs.
+No paid APIs. No accounts. No AI models.
 
 ## Architecture
 
@@ -169,7 +169,7 @@ help points       30 + 70 × (1 − e^(−0.7 × bonus))
 
 Base weights shift between day and night. "Prioritise" chips multiply a factor by 2.5. The step-free filter multiplies footpath by 3. See [src/lib/score.js](src/lib/score.js).
 
-## Privacy & Responsible Design
+## Privacy and responsible design
 
 - No accounts, no device identity, no raw GPS. Reports are snapped to a ~100 m grid before they are stored. Notes are capped at 140 characters and the UI asks for no names.
 - Every report expires. Dismissed reports are hidden everywhere.
@@ -182,7 +182,7 @@ Base weights shift between day and night. "Prioritise" chips multiply a factor b
 
 ## Run locally
 
-Requires Node.js 20+ and npm.
+Requires Node.js 20+.
 
 ```bash
 git clone https://github.com/yashloop01/SENTRA.git
@@ -205,11 +205,11 @@ npm run build
 npm start            # http://localhost:8787
 ```
 
-Run `npm run lint` to run `oxlint` across `src/`.
+Run `npm run lint` to check code quality with `oxlint`.
 
-All environment variables are optional; see `.env.example` for defaults.
+Environment variables are all optional. See `.env.example`.
 
-## Deploying on Render
+## Deploy on Render
 
 1. In Render choose **New +** → **Blueprint** and select this repository.
 2. `render.yaml` creates one web service: `npm ci && npm run build`, start `npm start`, health check `/api/health`.
@@ -234,7 +234,7 @@ Vercel hosts the frontend only; the Express API needs a long-running server, so 
 
 Frontend-only alternative: deploy `dist/` as a static site anywhere with a rewrite of `/*` to `/index.html` (`public/_redirects` is included). The app then runs in local mode.
 
-## Two-Minute Demo Guide
+## Demo guide
 
 Two minutes, in this order:
 
@@ -252,7 +252,7 @@ Likely questions and honest answers:
 - *Why would PMC pay?* They already pay for safety audits. This gives them a live, prioritised, measurable queue and a public record of action.
 - *Is the route safe?* No, and the app never says it is.
 
-## Measured Impact Metrics
+## Impact metrics
 
 Measured in the product, all from one table, none of them downloads or screen time:
 
