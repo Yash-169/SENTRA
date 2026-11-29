@@ -169,7 +169,7 @@ help points       30 + 70 × (1 − e^(−0.7 × bonus))
 
 Base weights shift between day and night. "Prioritise" chips multiply a factor by 2.5. The step-free filter multiplies footpath by 3. See [src/lib/score.js](src/lib/score.js).
 
-## Privacy and responsible design
+## Privacy & Responsible Design
 
 - No accounts, no device identity, no raw GPS. Reports are snapped to a ~100 m grid before they are stored. Notes are capped at 140 characters and the UI asks for no names.
 - Every report expires. Dismissed reports are hidden everywhere.
