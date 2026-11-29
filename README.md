@@ -180,7 +180,7 @@ Base weights shift between day and night. "Prioritise" chips multiply a factor b
 - Categories prioritise fixable infrastructure over labelling neighbourhoods.
 - The app never uses the words "safe route", "safest" or "guaranteed".
 
-## Run locally
+## Running locally
 
 Requires Node.js 20+.
 
