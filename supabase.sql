@@ -5,7 +5,7 @@ create table if not exists reports (
   lat_cell numeric not null,   -- grid-snapped (~100 m), never raw coordinates
   lng_cell numeric not null,
   note text check (char_length(note) <= 140),
-  status text not null default 'open' check (status in ('open','acknowledged','awaiting','resolved')),
+  status text not null default 'open' check (status in ('open','acknowledged','awaiting','resolved','cleared')),
   confirmations int not null default 1,
   created_at timestamptz not null default now(),
   expires_at timestamptz not null default now() + interval '30 days',
@@ -13,7 +13,8 @@ create table if not exists reports (
   still_broken int not null default 0,   -- citizen votes that a 'fixed' report is still broken
   reopened_count int not null default 0, -- times citizens reopened it
   moderation text not null default 'pending' check (moderation in ('pending','approved','dismissed')),
-  flags int not null default 0
+  flags int not null default 0,
+  clear_votes int not null default 0
 );
 
 -- Hackathon demo policy: anyone can read and write. Lock this down before any real use.
