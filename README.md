@@ -96,7 +96,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 - Repeat locations ranked for fixing first, with ward name and "Escalate to PMC".
 - Full table with Acknowledge, Mark fixed, Reopen.
 
-### Accessibility and inclusion
+### Accessibility & Inclusion
 - Drawer: text size A− / A / A+, high contrast, reduced motion, step-free route filter, language.
 - English, Hindi, Marathi on every citizen-facing screen.
 - Skip link, `aria-live` announcements for score changes, keyboard-reachable controls.
