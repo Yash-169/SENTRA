@@ -209,7 +209,7 @@ Run `npm run lint` to check code quality with `oxlint`.
 
 Environment variables are all optional. See `.env.example`.
 
-## Deploy on Render
+## Deployment (Render)
 
 1. In Render choose **New +** → **Blueprint** and select this repository.
 2. `render.yaml` creates one web service: `npm ci && npm run build`, start `npm start`, health check `/api/health`.
