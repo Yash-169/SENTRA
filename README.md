@@ -5,13 +5,13 @@ A women's safety platform for public space, piloted on the Kothrud – Karve Nag
 
 Women and gender-diverse commuters report unlit lanes, broken footpaths and isolated stretches. SENTRA turns those reports into informed route choices for the evening walk home, and into a public, time-stamped to-do list that campuses and ward offices are accountable for.
 
-Built for the Nerds Room Impact-Driven Hackathon (PS 01: Women · Safety & Public Spaces).
+Built for the Nerds Room Impact-Driven Hackathon, problem statement PS 01 (Women · Safety & Public Spaces).
 
 > SENTRA never says a route is safe. It says "fewer reported issues". Every screen carries that disclaimer.
 
 ---
 
-## Contents
+## Table of contents
 
 1. [The problem](#the-problem)
 2. [What SENTRA does](#what-sentra-does)
@@ -31,7 +31,7 @@ Built for the Nerds Room Impact-Driven Hackathon (PS 01: Women · Safety & Publi
 
 ---
 
-## Problem statement
+## The problem
 
 Women make a calculation every evening: which lane, which hour, which exit. They make it with no reliable information about lighting, footpaths or where help is. Existing safety apps wait for an emergency and offer a panic button. They do nothing for the ordinary 9 pm walk, and nothing fixes the street.
 
@@ -41,9 +41,9 @@ Pune context (press-reported, verify before citing):
 - Residents allege PMC Care complaints get closed without action or feedback.
 - Emergency response exists: 112, 1091, Pune Police Buddy Cop groups. Everyday information and visible accountability do not.
 
-Report-only apps fade when nothing visibly changes. SENTRA closes the accountability loop.
+Report-only apps fade because nothing visibly happens to the report. SENTRA closes that loop.
 
-## Core capabilities
+## What SENTRA does
 
 | For women and gender-diverse commuters | For campuses and ward offices |
 |---|---|
@@ -53,7 +53,7 @@ Report-only apps fade when nothing visibly changes. SENTRA closes the accountabi
 | Start a journey companion with check-ins and a consent-gated share link | Escalate a repeat cell to PMC Care as a structured complaint in one tap |
 | Find verified help points: helplines, One Stop Centre, hospital, police posts | Simulate repairs in a 3D twin and see the route concern score fall |
 
-## Key differentiators
+## Why it is different
 
 Most safety-map entries are pin-drop apps. SENTRA is built around the specific failure happening in Pune: reports get filed and nothing gets fixed.
 
@@ -63,9 +63,9 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 4. **Escalate with evidence.** One tap turns a repeat hazard cell into a pre-filled PMC Care complaint with confirmation counts and days open. SENTRA feeds the civic channel that already exists instead of replacing it.
 5. **Simulation Twin.** A 3D model of the corridor where a ward officer can switch day, night and low-activity scenarios, click any streetlight, simulate a repair, and watch the route concern score and impact strip update. Clearly labelled simulated data.
 
-## Platform features
+## Features
 
-### Route Map (`/map`)
+### Map (`/map`)
 - Preset Pune origins and destinations (MIT-WPU, Cummins, SNDT, Fergusson, Vanaz, Nal Stop, Garware, Deccan). Up to three walking alternatives from OSRM.
 - **Condition Score** ring on each route card with five factor pills: lighting, active areas, accessible transport, step-free footpath, help points. "Prioritise" chips reweight the score.
 - "Leaving at" time picker. Night and day badges.
@@ -77,32 +77,32 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 - **Journey companion**: four checkpoints with Play / Next / Reset, check-in timer (15 s demo mode, 10 min real) with an escalation preview that sends nothing, consent-gated trusted-contact share link with expiry and revoke, text pocket card with 112 / 1091 / 181, and "Navigate in Google Maps" through the route's checkpoints.
 - Demo links: `/map?demo=1`, `/map?demo=1&journey=1`.
 
-### 3D Simulation Twin (`/twin`)
+### Simulation Twin (`/twin`)
 - Interactive 3D corridor (React Three Fiber): campus, metro, roads, lanes, footpaths, 55 streetlights, bus stops, crossings, park, moving bus, pedestrians. Orbit, pan, zoom.
 - Scenarios: Day 14:00, Night 21:00, Low activity 23:15. Each changes lighting, pedestrian count and scoring.
 - 13 clickable hazard assets plus every pole. Status lifecycle: working → reported → acknowledged → awaiting citizen confirmation → repaired, with reopen.
 - Five simulate actions. Before and after route concern score, impact strip, corridor reduction percentage.
 - Three scripted **demo stories** with captions and Auto mode: *A 9 pm walk home*, *Fix the lane*, *Same street, different hour*. Deep links: `/twin?story=walk`, `/twin?story=fix&step=3`, `/twin?story=hour`.
 
-### Verified Help Points (`/help`)
+### Help points (`/help`)
 - Women's helplines, One Stop Centre line, 24×7 hospital, police stations and chowki, NGO helpline. Every entry shows its verification source and last-checked date. Entries without a confirmed address get no map pin. No medical advice anywhere.
 
-### Ward Scoreboard (`/scoreboard`)
+### Scoreboard (`/scoreboard`)
 - One card per ward office: resolution rate gauge, open count, median time to action, oldest unresolved, reopened by citizens. Ranked.
 
-### Institution Dashboard (`/dashboard`)
+### Institution dashboard (`/dashboard`)
 - Stats: open, resolved, median time to action, awaiting citizen OK, reopened by citizens.
 - Moderation queue: new reports and re-flagged reports with Approve / Dismiss.
 - Repeat locations ranked for fixing first, with ward name and "Escalate to PMC".
 - Full table with Acknowledge, Mark fixed, Reopen.
 
-### Accessibility and Inclusion
+### Accessibility and inclusion
 - Drawer: text size A− / A / A+, high contrast, reduced motion, step-free route filter, language.
 - English, Hindi, Marathi on every citizen-facing screen.
 - Skip link, `aria-live` announcements for score changes, keyboard-reachable controls.
 - **Quick Hide**: sidebar button or Esc twice swaps to a plain weather and bus-times screen for shared or watched devices. Esc or double-tap the temperature to return.
 
-## Technology stack
+## Tech stack
 
 | Layer | Choice | Why |
 |---|---|---|
@@ -120,7 +120,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 
 No paid APIs. No accounts. No AI models.
 
-## System architecture
+## Architecture
 
 ```
 Browser (React SPA)
@@ -152,7 +152,7 @@ Storage modes, chosen automatically:
 | Supabase | `VITE_SUPABASE_URL` and anon key set | shared | this browser |
 | Local | nothing configured or backend unreachable | this browser | this browser |
 
-## Condition Score model
+## Condition Score
 
 A 0–100 summary of reported conditions along a route. Higher is better. It is information for choosing between routes, never a safety guarantee.
 
@@ -169,7 +169,7 @@ help points       30 + 70 × (1 − e^(−0.7 × bonus))
 
 Base weights shift between day and night. "Prioritise" chips multiply a factor by 2.5. The step-free filter multiplies footpath by 3. See [src/lib/score.js](src/lib/score.js).
 
-## Privacy & Responsible Design
+## Privacy and responsible design
 
 - No accounts, no device identity, no raw GPS. Reports are snapped to a ~100 m grid before they are stored. Notes are capped at 140 characters and the UI asks for no names.
 - Every report expires. Dismissed reports are hidden everywhere.
@@ -180,7 +180,7 @@ Base weights shift between day and night. "Prioritise" chips multiply a factor b
 - Categories prioritise fixable infrastructure over labelling neighbourhoods.
 - The app never uses the words "safe route", "safest" or "guaranteed".
 
-## Running locally
+## Run locally
 
 Requires Node.js 20+.
 
@@ -209,7 +209,7 @@ Run `npm run lint` to check code quality with `oxlint`.
 
 Environment variables are all optional. See `.env.example`.
 
-## Deployment (Render)
+## Deploy on Render
 
 1. In Render choose **New +** → **Blueprint** and select this repository.
 2. `render.yaml` creates one web service: `npm ci && npm run build`, start `npm start`, health check `/api/health`.
@@ -285,7 +285,7 @@ Measured in the product, all from one table, none of them downloads or screen ti
 └── .env.example
 ```
 
-## Product roadmap
+## Roadmap
 
 - Month 1: pilot with one campus, field-verify every help point with the ward office, Marathi voice, PWA offline tiles.
 - Month 3: institution logins and multi-tenant dashboards, user-reported confidence metric, Supabase or Postgres in production.
