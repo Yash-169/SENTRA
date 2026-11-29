@@ -234,7 +234,7 @@ Vercel hosts the frontend only; the Express API needs a long-running server, so 
 
 Frontend-only alternative: deploy `dist/` as a static site anywhere with a rewrite of `/*` to `/index.html` (`public/_redirects` is included). The app then runs in local mode.
 
-## Demo guide
+## Two-Minute Demo Guide
 
 Two minutes, in this order:
 
