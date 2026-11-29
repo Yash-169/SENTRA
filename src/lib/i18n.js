@@ -1,0 +1,152 @@
+// EN / हिंदी / मराठी dictionary. Missing keys fall back to English. Choice persists in localStorage.
+// The institution dashboard stays in English; citizen-facing screens are translated.
+import { useSyncExternalStore } from 'react'
+
+export const LANGS = [
+  { id: 'en', label: 'EN', name: 'English' },
+  { id: 'hi', label: 'हिं', name: 'हिंदी' },
+  { id: 'mr', label: 'मरा', name: 'मराठी' },
+]
+
+const STRINGS = {
+  en: {
+    nav_home: 'Home', nav_map: 'Map', nav_help: 'Help points', nav_board: 'Scoreboard', nav_dash: 'Institution', nav_about: 'About',
+    plan: 'Plan your walk', from: 'From', to: 'To', leaving: 'Leaving at', prefs: 'Prioritise', prefs_hint: 'Picked factors count more in the score.',
+    compare: 'Compare routes', finding: 'Finding routes…', report: 'Report', tap_map: 'Tap the map…',
+    best: 'Best condition score', no_reports: 'No open reports on this route', night: 'Night · lighting counts', day: 'Day · lighting matters less',
+    layers: 'Layers', l_reports: 'Reports', l_help: 'Help points', l_police: 'Police-listed spots', legend: 'Legend',
+    saw: 'I saw this too', still_broken: 'Still broken', flag: 'Flag as wrong or abusive', flagged: 'Flag recorded. Two flags send it back to review.',
+    pending_review: 'Pending review', pending_note: 'Not used in routes until a moderator approves it.',
+    submitted: 'Submitted for review. It counts on routes once approved.',
+    disclaimer: 'Community-reported route information. Not a safety guarantee. Locations are approximate (~100 m).',
+    hero_t1: 'Safer journeys for women in Pune,', hero_t2: 'one street at a time.',
+    hero_p: 'Women and gender-diverse commuters report unlit lanes, broken footpaths and isolated stretches. SENTRA turns those reports into informed route choices for the evening walk home, and into a public, time-stamped to-do list that campuses and the city are accountable for.',
+    cta_map: 'Open the map', cta_board: 'See who is fixing what', select: 'Select…', police_hits: 'police-listed spot',
+    route: 'Route', score: 'Condition score', score_note: 'Higher means better reported conditions. Not a safety guarantee.',
+    not_stepfree: 'Not step-free', stepfree_on: 'Step-free filter is on',
+    f_lighting: 'Lighting', f_active: 'Active areas', f_transport: 'Accessible transport', f_stepfree: 'Step-free footpath', f_help: 'Help points',
+    listen: 'Listen to route', stop: 'Stop', start_journey: 'Start journey',
+    a11y: 'Accessibility', text_size: 'Text size', contrast: 'High contrast', contrast_hint: 'Solid backgrounds, darker text, visible outlines.',
+    motion: 'Reduced motion', motion_hint: 'Turns off animations and map fly-to.',
+    stepfree_filter: 'Step-free routes', stepfree_hint: 'Footpath condition counts 3× and only step-free transit counts.',
+    language: 'Language', close: 'Close',
+    quick_hide: 'Quick hide', quick_hide_hint: 'Switches to a plain weather screen. Press Esc twice to hide. Press Esc or double-tap the temperature to return.',
+    skip: 'Skip to main content',
+    help_title: 'Verified help points', help_sub: 'Women\u2019s helplines, One Stop Centre, hospitals, police posts and NGOs near the corridor. Each entry shows where its details were checked and when. Call before you go.',
+    preview_map: 'Preview on map', directions: 'Directions', call: 'Call', source: 'Source', last_checked: 'Last checked',
+    no_pin: 'No map pin until the address is verified', pin_approx: 'Pin approximate',
+    v_official: 'Official source', v_directory: 'Directory listing · confirm by phone', v_pending: 'Address pending verification',
+    helplines: 'Helplines',
+    journey_title: 'Journey companion', checkpoint: 'Checkpoint', play: 'Play', pause: 'Pause', next: 'Next', reset: 'Reset',
+    at_start: 'At start', arrived: 'Arrived. Check-ins stopped.', simulated: 'Progress is simulated for the demo.',
+    checkin: 'Check-in timer', start_timer: 'Start check-ins', im_ok: "I'm OK", demo_mode: 'Demo · 15 s', real_mode: 'Real · 10 min',
+    checkin_due: 'Check-in missed', checkin_note: 'Reaching a checkpoint also counts as a check-in.',
+    escalation_preview: 'Escalation preview · nothing is sent',
+    share: 'Share progress with one trusted contact',
+    share_consent: 'I agree to share checkpoint progress, never live GPS, with one person. I can revoke it at any time.',
+    contact_name: 'Contact name (stays on this device)', expires_in: 'Link expires in', create_link: 'Create share link',
+    copy: 'Copy', copied: 'Copied', revoke: 'Revoke', revoked: 'Share link revoked.',
+    pocket: 'Pocket card', navigate: 'Navigate in Google Maps', navigate_note: "Opens Google Maps walking directions through this route's checkpoints.",
+    end_journey: 'End journey',
+    out_of: 'out of 100', minutes: 'minutes', km: 'kilometres', spoken_disclaimer: 'This is community information, not a safety guarantee.',
+  },
+  hi: {
+    nav_home: 'होम', nav_map: 'नक्शा', nav_help: 'मदद केंद्र', nav_board: 'जवाबदेही', nav_dash: 'संस्था', nav_about: 'जानकारी',
+    plan: 'अपना रास्ता तय करें', from: 'कहाँ से', to: 'कहाँ तक', leaving: 'निकलने का समय', prefs: 'प्राथमिकता दें', prefs_hint: 'चुने गए पहलू स्कोर में ज़्यादा गिने जाते हैं।',
+    compare: 'रास्तों की तुलना करें', finding: 'रास्ते खोजे जा रहे हैं…', report: 'रिपोर्ट करें', tap_map: 'नक्शे पर टैप करें…',
+    best: 'सबसे अच्छा स्थिति स्कोर', no_reports: 'इस रास्ते पर कोई खुली रिपोर्ट नहीं', night: 'रात · रोशनी मायने रखती है', day: 'दिन · रोशनी का असर कम',
+    layers: 'परतें', l_reports: 'रिपोर्टें', l_help: 'मदद केंद्र', l_police: 'पुलिस-सूचीबद्ध जगहें', legend: 'संकेत',
+    saw: 'मैंने भी यह देखा', still_broken: 'अब भी ठीक नहीं', flag: 'गलत या आपत्तिजनक बताएँ', flagged: 'फ़्लैग दर्ज हुआ। दो फ़्लैग पर यह फिर समीक्षा में जाएगी।',
+    pending_review: 'समीक्षा बाकी', pending_note: 'मॉडरेटर की मंज़ूरी तक रास्तों में नहीं गिनी जाएगी।',
+    submitted: 'समीक्षा के लिए भेजा गया। मंज़ूरी के बाद रास्तों में गिना जाएगा।',
+    disclaimer: 'समुदाय द्वारा दी गई रास्ते की जानकारी। सुरक्षा की गारंटी नहीं। स्थान अनुमानित (~100 मी)।',
+    hero_t1: 'पुणे में महिलाओं के लिए सुरक्षित सफ़र,', hero_t2: 'एक-एक सड़क करके।',
+    hero_p: 'महिलाएँ और जेंडर-विविध यात्री अँधेरी गलियों, टूटे फुटपाथ और सुनसान रास्तों की रिपोर्ट करती हैं। SENTRA उन्हें शाम के सफ़र के लिए समझदार रास्ते के विकल्पों में और शहर व कैंपस के लिए जवाबदेही की सार्वजनिक सूची में बदलता है।',
+    cta_map: 'नक्शा खोलें', cta_board: 'देखें कौन क्या ठीक कर रहा है', select: 'चुनें…', police_hits: 'पुलिस-सूचीबद्ध जगह',
+    route: 'रास्ता', score: 'स्थिति स्कोर', score_note: 'ज़्यादा स्कोर का मतलब बेहतर रिपोर्ट की गई स्थिति। सुरक्षा की गारंटी नहीं।',
+    not_stepfree: 'सीढ़ी-रहित नहीं', stepfree_on: 'सीढ़ी-रहित फ़िल्टर चालू है',
+    f_lighting: 'रोशनी', f_active: 'चहल-पहल', f_transport: 'सुलभ परिवहन', f_stepfree: 'सीढ़ी-रहित फुटपाथ', f_help: 'मदद केंद्र',
+    listen: 'रास्ता सुनें', stop: 'रोकें', start_journey: 'यात्रा शुरू करें',
+    a11y: 'सुलभता', text_size: 'अक्षर का आकार', contrast: 'हाई कंट्रास्ट', contrast_hint: 'ठोस पृष्ठभूमि, गहरा टेक्स्ट, साफ़ किनारे।',
+    motion: 'कम एनिमेशन', motion_hint: 'एनिमेशन और नक्शे की हलचल बंद।',
+    stepfree_filter: 'सीढ़ी-रहित रास्ते', stepfree_hint: 'फुटपाथ की स्थिति 3 गुना गिनी जाती है और केवल सीढ़ी-रहित परिवहन गिना जाता है।',
+    language: 'भाषा', close: 'बंद करें',
+    quick_hide: 'तुरंत छिपाएँ', quick_hide_hint: 'एक सामान्य मौसम स्क्रीन दिखती है। छिपाने के लिए Esc दो बार दबाएँ। लौटने के लिए Esc दबाएँ या तापमान पर दो बार टैप करें।',
+    skip: 'मुख्य सामग्री पर जाएँ',
+    help_title: 'जाँचे गए मदद केंद्र', help_sub: 'महिला हेल्पलाइन, वन स्टॉप सेंटर, अस्पताल, पुलिस चौकी और NGO। हर जानकारी के साथ स्रोत और जाँच की तारीख दी गई है। जाने से पहले फ़ोन करें।',
+    preview_map: 'नक्शे पर देखें', directions: 'दिशा-निर्देश', call: 'कॉल करें', source: 'स्रोत', last_checked: 'अंतिम जाँच',
+    no_pin: 'पते की जाँच तक नक्शे पर पिन नहीं', pin_approx: 'पिन अनुमानित',
+    v_official: 'आधिकारिक स्रोत', v_directory: 'डायरेक्टरी सूची · फ़ोन से पुष्टि करें', v_pending: 'पते की जाँच बाकी',
+    helplines: 'हेल्पलाइन',
+    journey_title: 'यात्रा साथी', checkpoint: 'चेकपॉइंट', play: 'चलाएँ', pause: 'रोकें', next: 'अगला', reset: 'रीसेट',
+    at_start: 'शुरुआत में', arrived: 'पहुँच गए। चेक-इन बंद।', simulated: 'डेमो के लिए प्रगति नकली है।',
+    checkin: 'चेक-इन टाइमर', start_timer: 'चेक-इन शुरू करें', im_ok: 'मैं ठीक हूँ', demo_mode: 'डेमो · 15 सेकंड', real_mode: 'असल · 10 मिनट',
+    checkin_due: 'चेक-इन छूट गया', checkin_note: 'चेकपॉइंट पर पहुँचना भी चेक-इन माना जाता है।',
+    escalation_preview: 'एस्केलेशन पूर्वावलोकन · कुछ भी भेजा नहीं जाता',
+    share: 'एक भरोसेमंद व्यक्ति से प्रगति साझा करें',
+    share_consent: 'मैं एक व्यक्ति के साथ चेकपॉइंट प्रगति साझा करने के लिए सहमत हूँ, लाइव GPS कभी नहीं। मैं इसे कभी भी वापस ले सकती/सकता हूँ।',
+    contact_name: 'संपर्क का नाम (इसी डिवाइस पर रहता है)', expires_in: 'लिंक की समय-सीमा', create_link: 'शेयर लिंक बनाएँ',
+    copy: 'कॉपी करें', copied: 'कॉपी हो गया', revoke: 'वापस लें', revoked: 'शेयर लिंक वापस ले लिया गया।',
+    pocket: 'पॉकेट कार्ड', navigate: 'Google Maps में नेविगेट करें', navigate_note: 'इस रास्ते के चेकपॉइंट से होकर Google Maps पैदल दिशा खुलती है।',
+    end_journey: 'यात्रा समाप्त करें',
+    out_of: '100 में से', minutes: 'मिनट', km: 'किलोमीटर', spoken_disclaimer: 'यह समुदाय की जानकारी है, सुरक्षा की गारंटी नहीं।',
+  },
+  mr: {
+    nav_home: 'मुख्य', nav_map: 'नकाशा', nav_help: 'मदत केंद्रे', nav_board: 'उत्तरदायित्व', nav_dash: 'संस्था', nav_about: 'माहिती',
+    plan: 'तुमचा मार्ग ठरवा', from: 'कुठून', to: 'कुठे', leaving: 'निघण्याची वेळ', prefs: 'प्राधान्य द्या', prefs_hint: 'निवडलेले घटक गुणांमध्ये जास्त मोजले जातात.',
+    compare: 'मार्गांची तुलना करा', finding: 'मार्ग शोधत आहे…', report: 'तक्रार नोंदवा', tap_map: 'नकाशावर टॅप करा…',
+    best: 'सर्वोत्तम स्थिती गुण', no_reports: 'या मार्गावर कोणतीही तक्रार नाही', night: 'रात्र · प्रकाश महत्त्वाचा', day: 'दिवस · प्रकाशाचा परिणाम कमी',
+    layers: 'स्तर', l_reports: 'तक्रारी', l_help: 'मदत केंद्रे', l_police: 'पोलीस-सूचीबद्ध ठिकाणे', legend: 'सूची',
+    saw: 'मीही हे पाहिले', still_broken: 'अजूनही दुरुस्त नाही', flag: 'चुकीचे किंवा आक्षेपार्ह म्हणून नोंदवा', flagged: 'नोंद झाली. दोन नोंदींनंतर ही तक्रार पुन्हा पुनरावलोकनात जाते.',
+    pending_review: 'पुनरावलोकन बाकी', pending_note: 'नियंत्रकाची मंजुरी मिळेपर्यंत मार्गांमध्ये मोजली जाणार नाही.',
+    submitted: 'पुनरावलोकनासाठी पाठवले. मंजुरीनंतर मार्गांमध्ये मोजले जाईल.',
+    disclaimer: 'समुदायाने नोंदवलेली मार्ग माहिती. सुरक्षिततेची हमी नाही. ठिकाणे अंदाजे (~१०० मी).',
+    hero_t1: 'पुण्यातील महिलांसाठी सुरक्षित प्रवास,', hero_t2: 'एकेक रस्ता.',
+    hero_p: 'महिला आणि लिंग-विविध प्रवासी अंधाऱ्या गल्ल्या, तुटलेले फूटपाथ आणि निर्जन रस्ते नोंदवतात. SENTRA त्या नोंदींचे संध्याकाळच्या प्रवासासाठी माहितीपूर्ण मार्ग निवडीत आणि कॅम्पस व शहरासाठी सार्वजनिक उत्तरदायित्वाच्या यादीत रूपांतर करते.',
+    cta_map: 'नकाशा उघडा', cta_board: 'कोण काय दुरुस्त करत आहे पहा', select: 'निवडा…', police_hits: 'पोलीस-सूचीबद्ध ठिकाण',
+    route: 'मार्ग', score: 'स्थिती गुण', score_note: 'जास्त गुण म्हणजे नोंदवलेली स्थिती चांगली. सुरक्षिततेची हमी नाही.',
+    not_stepfree: 'पायरी-विरहित नाही', stepfree_on: 'पायरी-विरहित फिल्टर सुरू आहे',
+    f_lighting: 'प्रकाश', f_active: 'वर्दळ', f_transport: 'सुलभ वाहतूक', f_stepfree: 'पायरी-विरहित फूटपाथ', f_help: 'मदत केंद्रे',
+    listen: 'मार्ग ऐका', stop: 'थांबवा', start_journey: 'प्रवास सुरू करा',
+    a11y: 'सुलभता', text_size: 'अक्षरांचा आकार', contrast: 'उच्च कॉन्ट्रास्ट', contrast_hint: 'भरीव पार्श्वभूमी, गडद मजकूर, स्पष्ट कडा.',
+    motion: 'कमी अ‍ॅनिमेशन', motion_hint: 'अ‍ॅनिमेशन आणि नकाशाची हालचाल बंद.',
+    stepfree_filter: 'पायरी-विरहित मार्ग', stepfree_hint: 'फूटपाथची स्थिती ३ पट मोजली जाते आणि फक्त पायरी-विरहित वाहतूक मोजली जाते.',
+    language: 'भाषा', close: 'बंद करा',
+    quick_hide: 'त्वरित लपवा', quick_hide_hint: 'साधी हवामान स्क्रीन दिसते. लपवण्यासाठी Esc दोनदा दाबा. परत येण्यासाठी Esc दाबा किंवा तापमानावर दोनदा टॅप करा.',
+    skip: 'मुख्य मजकुराकडे जा',
+    help_title: 'तपासलेली मदत केंद्रे', help_sub: 'महिला हेल्पलाइन, वन स्टॉप सेंटर, रुग्णालये, पोलीस चौक्या आणि NGO. प्रत्येक नोंदीसोबत स्रोत आणि तपासणीची तारीख आहे. जाण्यापूर्वी फोन करा.',
+    preview_map: 'नकाशावर पहा', directions: 'दिशा', call: 'कॉल करा', source: 'स्रोत', last_checked: 'शेवटची तपासणी',
+    no_pin: 'पत्ता तपासेपर्यंत नकाशावर पिन नाही', pin_approx: 'पिन अंदाजे',
+    v_official: 'अधिकृत स्रोत', v_directory: 'निर्देशिका नोंद · फोनवर खात्री करा', v_pending: 'पत्त्याची तपासणी बाकी',
+    helplines: 'हेल्पलाइन',
+    journey_title: 'प्रवास सोबती', checkpoint: 'चेकपॉइंट', play: 'सुरू करा', pause: 'थांबवा', next: 'पुढे', reset: 'रीसेट',
+    at_start: 'सुरुवातीला', arrived: 'पोहोचलात. चेक-इन बंद.', simulated: 'डेमोसाठी प्रगती कृत्रिम आहे.',
+    checkin: 'चेक-इन टायमर', start_timer: 'चेक-इन सुरू करा', im_ok: 'मी ठीक आहे', demo_mode: 'डेमो · १५ सेकंद', real_mode: 'प्रत्यक्ष · १० मिनिटे',
+    checkin_due: 'चेक-इन चुकले', checkin_note: 'चेकपॉइंटवर पोहोचणे हेही चेक-इन मानले जाते.',
+    escalation_preview: 'एस्केलेशन पूर्वावलोकन · काहीही पाठवले जात नाही',
+    share: 'एका विश्वासू व्यक्तीसोबत प्रगती शेअर करा',
+    share_consent: 'मी एका व्यक्तीसोबत चेकपॉइंट प्रगती शेअर करण्यास संमती देते/देतो, थेट GPS कधीही नाही. मी ती कधीही रद्द करू शकते/शकतो.',
+    contact_name: 'संपर्काचे नाव (याच डिव्हाइसवर राहते)', expires_in: 'लिंकची मुदत', create_link: 'शेअर लिंक तयार करा',
+    copy: 'कॉपी करा', copied: 'कॉपी झाले', revoke: 'रद्द करा', revoked: 'शेअर लिंक रद्द केली.',
+    pocket: 'पॉकेट कार्ड', navigate: 'Google Maps मध्ये मार्गदर्शन', navigate_note: 'या मार्गाच्या चेकपॉइंटमधून Google Maps पायी दिशा उघडते.',
+    end_journey: 'प्रवास संपवा',
+    out_of: '100 पैकी', minutes: 'मिनिटे', km: 'किलोमीटर', spoken_disclaimer: 'ही समुदायाची माहिती आहे, सुरक्षिततेची हमी नाही.',
+  },
+}
+
+const KEY = 'saferoute.lang'
+const saved = localStorage.getItem(KEY)
+let lang = STRINGS[saved] ? saved : 'en'
+document.documentElement.lang = lang
+const subs = new Set()
+
+export const setLang = (l) => {
+  if (!STRINGS[l]) return
+  lang = l
+  localStorage.setItem(KEY, l)
+  document.documentElement.lang = l
+  subs.forEach((f) => f())
+}
+export const getLang = () => lang
+export const useLang = () => useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f) }, () => lang)
+export const t = (k) => STRINGS[lang][k] ?? STRINGS.en[k] ?? k
