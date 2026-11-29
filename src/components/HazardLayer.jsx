@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CircleMarker, Marker, Popup, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
-import { CATEGORIES, FIXED, REOPEN_VOTES, POLICE_SPOTS, isPublic } from '../lib/constants.js'
+import { CATEGORIES, FIXED, REOPEN_VOTES, POLICE_SPOTS, CLEAR_VOTES, isPublic } from '../lib/constants.js'
 import { HELP_POINTS, LAST_CHECKED, directionsUrl, fmtDate } from '../data/helpPoints.js'
 import { StatusBadge, VerificationBadge, ago } from './ui.jsx'
 import { t } from '../lib/i18n.js'
@@ -51,7 +51,7 @@ export const helpIcon = L.divIcon({
   iconAnchor: [12, 12],
 })
 
-function ReportPopup({ r, onConfirm, onStillBroken, onFlag }) {
+function ReportPopup({ r, onConfirm, onStillBroken, onFlag, onClear }) {
   const c = CATEGORIES[r.category]
   const fixed = FIXED.has(r.status)
   const pending = r.moderation === 'pending'
@@ -81,6 +81,14 @@ function ReportPopup({ r, onConfirm, onStillBroken, onFlag }) {
             </button>
           </>
         )}
+        {!pending && r.status === 'resolved' && onClear && (
+          <>
+            <div className="mt-2 text-[0.6875rem] text-muted">{t('clear_note')}</div>
+            <button onClick={() => onClear(r.id)} className="mt-1 w-full rounded-full bg-brand-600 text-white text-xs py-2 font-semibold">
+              {t('clear_report')} ({r.clear_votes || 0}/{CLEAR_VOTES})
+            </button>
+          </>
+        )}
         {!pending && onFlag && (
           <button onClick={() => onFlag(r.id)} className="mt-2 w-full text-[0.6875rem] text-muted underline">
             {t('flag')}{r.flags > 0 ? ` · ${r.flags}` : ''}
@@ -92,11 +100,11 @@ function ReportPopup({ r, onConfirm, onStillBroken, onFlag }) {
 }
 
 // Clusters approved reports when zoomed out. Pending reports always show individually as dashed rings.
-export default function HazardLayer({ reports, onConfirm, onStillBroken, onFlag, show }) {
+export default function HazardLayer({ reports, onConfirm, onStillBroken, onFlag, onClear, show }) {
   const map = useMap()
   const zoom = useZoom()
   const visible = reports
-    .filter((r) => r.moderation !== 'dismissed')
+    .filter((r) => r.moderation !== 'dismissed' && r.status !== 'cleared')
     .filter((r) => (r.category === 'help_point' ? show.help : show.reports))
   const approved = visible.filter(isPublic)
   const pending = visible.filter((r) => r.moderation === 'pending')
@@ -114,7 +122,7 @@ export default function HazardLayer({ reports, onConfirm, onStillBroken, onFlag,
 
   const single = (r) => (
     <Marker key={r.id} position={[r.lat_cell, r.lng_cell]} icon={hazardIcon(CATEGORIES[r.category].color, FIXED.has(r.status))}>
-      <ReportPopup r={r} onConfirm={onConfirm} onStillBroken={onStillBroken} onFlag={onFlag} />
+      <ReportPopup r={r} onConfirm={onConfirm} onStillBroken={onStillBroken} onFlag={onFlag} onClear={onClear} />
     </Marker>
   )
 
