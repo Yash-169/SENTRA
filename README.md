@@ -205,6 +205,8 @@ npm run build
 npm start            # http://localhost:8787
 ```
 
+Run `npm run lint` to check code quality with `oxlint`.
+
 Environment variables are all optional. See `.env.example`.
 
 ## Deploy on Render
