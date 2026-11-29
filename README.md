@@ -182,7 +182,7 @@ Base weights shift between day and night. "Prioritise" chips multiply a factor b
 
 ## Run locally
 
-Requires Node.js 20+.
+Requires Node.js 20+ and npm.
 
 ```bash
 git clone https://github.com/yashloop01/SENTRA.git
