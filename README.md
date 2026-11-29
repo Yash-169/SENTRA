@@ -252,7 +252,7 @@ Likely questions and honest answers:
 - *Why would PMC pay?* They already pay for safety audits. This gives them a live, prioritised, measurable queue and a public record of action.
 - *Is the route safe?* No, and the app never says it is.
 
-## Impact metrics
+## Measured Impact Metrics
 
 Measured in the product, all from one table, none of them downloads or screen time:
 
