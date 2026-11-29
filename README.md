@@ -43,7 +43,7 @@ Pune context (press-reported, verify before citing):
 
 Report-only apps fade when nothing visibly changes. SENTRA closes the accountability loop.
 
-## What SENTRA does
+## Core capabilities
 
 | For women and gender-diverse commuters | For campuses and ward offices |
 |---|---|
