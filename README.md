@@ -55,7 +55,7 @@ Report-only apps fade when nothing visibly happens after reporting. SENTRA close
 
 ## Why it is different
 
-Most safety-map entries are pin-drop apps. SENTRA is built around the specific failure happening in Pune: reports get filed and nothing gets fixed.
+Most safety-map tools stop at pin drops. SENTRA targets the specific gap observed in Pune: reports get filed without visible follow-through.
 
 1. **Closed-without-action guard.** An institution cannot self-certify a fix. "Mark fixed" moves a report to *Awaiting citizen confirmation*. It stays grey on the map until women who walk there confirm. Two "still broken" taps reopen it and add to a public reopened counter.
 2. **Night-aware scoring.** Lighting and isolated-stretch reports only count between 18:30 and 06:30. A daytime route is not penalised for a night problem, and a 9 pm route is not flattered by daytime data.
