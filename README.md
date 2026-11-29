@@ -5,7 +5,7 @@ A women's safety platform for public space, piloted on the Kothrud – Karve Nag
 
 Women and gender-diverse commuters report unlit lanes, broken footpaths and isolated stretches. SENTRA turns those reports into informed route choices for the evening walk home, and into a public, time-stamped to-do list that campuses and ward offices are accountable for.
 
-Built for the Nerds Room Impact-Driven Hackathon, problem statement PS 01 (Women · Safety & Public Spaces).
+Built for the Nerds Room Impact-Driven Hackathon (PS 01: Women · Safety & Public Spaces).
 
 > SENTRA never says a route is safe. It says "fewer reported issues". Every screen carries that disclaimer.
 
