@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { MapContainer, TileLayer, Polyline, Marker, ZoomControl, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { PUNE_CENTER, DEFAULT_ZOOM, PLACES, CATEGORIES, isNightAt, nowHHMM } from '../lib/constants.js'
-import { getReports, addReport, confirmReport, stillBroken, flagReport, isActive } from '../lib/repo.js'
+import { getReports, addReport, confirmReport, stillBroken, flagReport, clearReport, isActive } from '../lib/repo.js'
 import { getRoutes } from '../lib/routing.js'
 import { conditionScore, FACTOR_KEYS } from '../lib/score.js'
 import HazardLayer, { ClickCapture, PoliceLayer, HelpDirectoryLayer, FocusHelp, Invalidate } from '../components/HazardLayer.jsx'
@@ -141,6 +141,11 @@ export default function MapPage() {
     await reload()
     flash(res.already ? 'You already flagged this report.' : res.queued ? 'Sent back to moderation. It no longer affects routes.' : t('flagged'))
   }
+  const clear = async (id) => {
+    const res = await clearReport(id)
+    await reload()
+    flash(res.already ? t('clear_already') : res.cleared ? t('clear_done') : t('clear_voted'))
+  }
 
   const listen = () => {
     if (speaking) { stopSpeaking(); setSpeaking(false); return }
@@ -161,7 +166,7 @@ export default function MapPage() {
         <ZoomControl position="bottomright" />
         <Invalidate />
         <ClickCapture onClick={(ll) => { if (reportMode) { setPending(ll); setReportMode(false) } }} />
-        <HazardLayer reports={reports} onConfirm={confirm} onStillBroken={broken} onFlag={flag} show={show} />
+        <HazardLayer reports={reports} onConfirm={confirm} onStillBroken={broken} onFlag={flag} onClear={clear} show={show} />
         <HelpDirectoryLayer show={show.help} exclude={focusId} />
         {focusId && <FocusHelp id={focusId} animate={!a11y.motion} />}
         <PoliceLayer show={show.police} />
