@@ -205,7 +205,7 @@ npm run build
 npm start            # http://localhost:8787
 ```
 
-Run `npm run lint` to check code quality with `oxlint`.
+Run `npm run lint` to run `oxlint` across `src/`.
 
 Environment variables are all optional. See `.env.example`.
 
