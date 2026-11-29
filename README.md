@@ -63,7 +63,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 4. **Escalate with evidence.** One tap turns a repeat hazard cell into a pre-filled PMC Care complaint with confirmation counts and days open. SENTRA feeds the civic channel that already exists instead of replacing it.
 5. **Simulation Twin.** A 3D model of the corridor where a ward officer can switch day, night and low-activity scenarios, click any streetlight, simulate a repair, and watch the route concern score and impact strip update. Clearly labelled simulated data.
 
-## Features
+## Platform features
 
 ### Map (`/map`)
 - Preset Pune origins and destinations (MIT-WPU, Cummins, SNDT, Fergusson, Vanaz, Nal Stop, Garware, Deccan). Up to three walking alternatives from OSRM.
