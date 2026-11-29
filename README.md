@@ -96,7 +96,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 - Repeat locations ranked for fixing first, with ward name and "Escalate to PMC".
 - Full table with Acknowledge, Mark fixed, Reopen.
 
-### Accessibility and inclusion
+### Accessibility and Inclusion
 - Drawer: text size A− / A / A+, high contrast, reduced motion, step-free route filter, language.
 - English, Hindi, Marathi on every citizen-facing screen.
 - Skip link, `aria-live` announcements for score changes, keyboard-reachable controls.
