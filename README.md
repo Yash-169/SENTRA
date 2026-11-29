@@ -11,7 +11,7 @@ Built for the Nerds Room Impact-Driven Hackathon (PS 01: Women · Safety & Publi
 
 ---
 
-## Table of contents
+## Contents
 
 1. [The problem](#the-problem)
 2. [What SENTRA does](#what-sentra-does)
