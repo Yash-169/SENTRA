@@ -1,0 +1,18 @@
+# Render blueprint: one web service that runs the API and serves the built frontend from the same origin.
+# Deploy: push to GitHub, then in Render choose "New +" → "Blueprint" and point it at this repo.
+services:
+  - type: web
+    name: sentra
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: CORS_ORIGIN
+        value: "*"
+      # Optional durable storage: add a disk in the Render dashboard mounted at /var/data and uncomment.
+      # - key: DATA_DIR
+      #   value: /var/data
