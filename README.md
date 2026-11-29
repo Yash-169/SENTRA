@@ -87,7 +87,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 ### Verified Help Points (`/help`)
 - Women's helplines, One Stop Centre line, 24×7 hospital, police stations and chowki, NGO helpline. Every entry shows its verification source and last-checked date. Entries without a confirmed address get no map pin. No medical advice anywhere.
 
-### Scoreboard (`/scoreboard`)
+### Public Scoreboard (`/scoreboard`)
 - One card per ward office: resolution rate gauge, open count, median time to action, oldest unresolved, reopened by citizens. Ranked.
 
 ### Institution dashboard (`/dashboard`)
