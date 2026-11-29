@@ -120,7 +120,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 
 No paid APIs. No accounts. No AI models.
 
-## Architecture
+## System architecture
 
 ```
 Browser (React SPA)
