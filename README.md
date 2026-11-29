@@ -71,7 +71,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 - "Leaving at" time picker. Night and day badges.
 - Clustered report markers that zoom on click. Pending reports show as dashed rings and do not count until approved.
 - Report sheet: five categories, 140-character note, 7 / 30 / 90-day expiry, grid-cell snapping shown to the user.
-- "I saw this too" confirmations, "Still broken" votes, "Flag as wrong or abusive".
+- "I saw this too" confirmations, "Still broken" votes, "Flag as wrong or abusive", and "Problem solved? Request clear" (3 votes archive a resolved report from the map).
 - Layers: reports, help points, police-listed spots (sample positions for the category Pune Police asked PMC to light).
 - **Listen to route** via Web Speech in the selected language.
 - **Journey companion**: four checkpoints with Play / Next / Reset, check-in timer (15 s demo mode, 10 min real) with an escalation preview that sends nothing, consent-gated trusted-contact share link with expiry and revoke, text pocket card with 112 / 1091 / 181, and "Navigate in Google Maps" through the route's checkpoints.
@@ -137,7 +137,7 @@ Browser (React SPA)
 └── twin/         data.js (corridor model) · sim.js (pure rules) · Scene.jsx (R3F) · stories.js
 
 server/index.js (Express)
-├── GET/POST /api/reports · PATCH /api/reports/:id · POST /api/reports/:id/flag · POST /api/reset
+├── GET/POST /api/reports · PATCH /api/reports/:id · POST /api/reports/:id/flag · POST /api/reports/:id/clear · POST /api/reset
 ├── POST/GET/PUT/DELETE /api/share/:token · GET /api/health
 └── serves dist/ with SPA fallback when present
 ```
