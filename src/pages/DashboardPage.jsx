@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { CATEGORIES, FIXED, FLAG_LIMIT, cellKey, wardOf, isPublic } from '../lib/constants.js'
+import { CATEGORIES, FIXED, FLAG_LIMIT, CLEAR_VOTES, cellKey, wardOf, isPublic } from '../lib/constants.js'
 import { getReports, setStatus, moderate, isActive, backendName, resetLocal } from '../lib/repo.js'
 import { Button, Card, CategoryDot, Pill, Stat, StatusBadge, ago, daysBetween } from '../components/ui.jsx'
 
@@ -36,7 +36,7 @@ export default function DashboardPage() {
   const m = useMemo(() => {
     const active = pub.filter(isActive)
     const open = active.filter((r) => !FIXED.has(r.status))
-    const resolved = pub.filter((r) => r.status === 'resolved' && r.status_changed_at)
+    const resolved = pub.filter((r) => (r.status === 'resolved' || r.status === 'cleared') && r.status_changed_at)
     const tta = resolved.map((r) => daysBetween(r.created_at, r.status_changed_at)).sort((a, b) => a - b)
     const median = tta.length ? tta[Math.floor(tta.length / 2)] : null
     const verified = resolved.filter((r) => r.confirmations >= 2).length
@@ -156,7 +156,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
             <h2 className="text-[0.9375rem] font-semibold text-ink">All approved reports</h2>
             <div className="flex gap-1 flex-wrap">
-              {['all', 'open', 'acknowledged', 'awaiting', 'resolved'].map((f) => (
+              {['all', 'open', 'acknowledged', 'awaiting', 'resolved', 'cleared'].map((f) => (
                 <Pill key={f} active={filter === f} onClick={() => setFilter(f)}>{f}</Pill>
               ))}
             </div>
@@ -173,17 +173,26 @@ export default function DashboardPage() {
                     <td className="pr-3 text-muted max-w-[240px] truncate">
                       {r.note}
                       {r.reopened_count > 0 && <span className="ml-1 text-[0.625rem] text-rose-600">reopened {r.reopened_count}×</span>}
+                      {r.status === 'resolved' && (r.clear_votes || 0) > 0 && (
+                        <span className="ml-1 text-[0.625rem] text-brand-600">clear {r.clear_votes}/{CLEAR_VOTES}</span>
+                      )}
                     </td>
                     <td className="pr-3 font-mono text-xs text-muted">{cellKey(r.lat_cell, r.lng_cell)}</td>
                     <td className="pr-3 text-ink">{r.confirmations}</td>
                     <td className="pr-3 text-muted whitespace-nowrap">{ago(r.created_at)}</td>
                     <td className="pr-3"><StatusBadge status={r.status} /></td>
-                    <td className="pr-3 text-ink">{r.status === 'resolved' && r.status_changed_at ? `${daysBetween(r.created_at, r.status_changed_at)} d` : '–'}</td>
+                    <td className="pr-3 text-ink">{(r.status === 'resolved' || r.status === 'cleared') && r.status_changed_at ? `${daysBetween(r.created_at, r.status_changed_at)} d` : '–'}</td>
                     <td className="whitespace-nowrap">
                       {r.status === 'open' && <Button variant="outline" className="!px-3 !py-1 !text-xs mr-1" onClick={() => change(r.id, 'acknowledged')}>Acknowledge</Button>}
                       {(r.status === 'open' || r.status === 'acknowledged') && <Button variant="teal" className="!px-3 !py-1 !text-xs" onClick={() => change(r.id, 'awaiting')}>Mark fixed</Button>}
                       {r.status === 'awaiting' && <span className="text-[0.6875rem] text-muted">waiting for citizens · <button className="underline" onClick={() => change(r.id, 'resolved')}>confirm</button></span>}
-                      {r.status === 'resolved' && <Button variant="outline" className="!px-3 !py-1 !text-xs" onClick={() => change(r.id, 'open')}>Reopen</Button>}
+                      {r.status === 'resolved' && (
+                        <>
+                          <Button variant="outline" className="!px-3 !py-1 !text-xs mr-1" onClick={() => change(r.id, 'cleared')}>Clear</Button>
+                          <Button variant="outline" className="!px-3 !py-1 !text-xs" onClick={() => change(r.id, 'open')}>Reopen</Button>
+                        </>
+                      )}
+                      {r.status === 'cleared' && <Button variant="outline" className="!px-3 !py-1 !text-xs" onClick={() => change(r.id, 'open')}>Reopen</Button>}
                     </td>
                   </tr>
                 ))}
