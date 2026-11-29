@@ -77,7 +77,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 - **Journey companion**: four checkpoints with Play / Next / Reset, check-in timer (15 s demo mode, 10 min real) with an escalation preview that sends nothing, consent-gated trusted-contact share link with expiry and revoke, text pocket card with 112 / 1091 / 181, and "Navigate in Google Maps" through the route's checkpoints.
 - Demo links: `/map?demo=1`, `/map?demo=1&journey=1`.
 
-### Simulation Twin (`/twin`)
+### 3D Simulation Twin (`/twin`)
 - Interactive 3D corridor (React Three Fiber): campus, metro, roads, lanes, footpaths, 55 streetlights, bus stops, crossings, park, moving bus, pedestrians. Orbit, pan, zoom.
 - Scenarios: Day 14:00, Night 21:00, Low activity 23:15. Each changes lighting, pedestrian count and scoring.
 - 13 clickable hazard assets plus every pole. Status lifecycle: working → reported → acknowledged → awaiting citizen confirmation → repaired, with reopen.
