@@ -14,10 +14,11 @@ export const STATUS = {
   acknowledged: { label: 'Acknowledged',       color: 'bg-brand-50 text-brand-600' },
   awaiting:     { label: 'Awaiting citizen OK', color: 'bg-plum-100 text-ink' },
   resolved:     { label: 'Resolved',           color: 'bg-lime-300 text-ink' },
+  cleared:      { label: 'Cleared',            color: 'bg-gray-200 text-gray-500' },
 }
 
 // Reports in these statuses are treated as fixed for routing (shown grey on the map).
-export const FIXED = new Set(['awaiting', 'resolved'])
+export const FIXED = new Set(['awaiting', 'resolved', 'cleared'])
 // Categories that only matter after dark.
 export const NIGHT_ONLY = new Set(['lighting', 'isolated'])
 // Pune sunset ranges roughly 18:00 to 19:15 across the year. Assumption: night = 18:30 to 06:30.
@@ -31,6 +32,8 @@ export const nowHHMM = () => new Date().toTimeString().slice(0, 5)
 export const REOPEN_VOTES = 2
 // Flags from different devices that send a live report back to the moderation queue.
 export const FLAG_LIMIT = 2
+// Votes from different citizens needed to clear (archive) a resolved report from the map.
+export const CLEAR_VOTES = 3
 // Moderation: 'pending' (new or re-flagged), 'approved', 'dismissed'. Seed rows without the field count as approved.
 export const isPublic = (r) => (r.moderation || 'approved') === 'approved'
 
