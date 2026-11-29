@@ -90,7 +90,7 @@ Most safety-map entries are pin-drop apps. SENTRA is built around the specific f
 ### Ward Scoreboard (`/scoreboard`)
 - One card per ward office: resolution rate gauge, open count, median time to action, oldest unresolved, reopened by citizens. Ranked.
 
-### Institution dashboard (`/dashboard`)
+### Institution Dashboard (`/dashboard`)
 - Stats: open, resolved, median time to action, awaiting citizen OK, reopened by citizens.
 - Moderation queue: new reports and re-flagged reports with Approve / Dismiss.
 - Repeat locations ranked for fixing first, with ward name and "Escalate to PMC".
