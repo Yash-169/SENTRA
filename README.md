@@ -41,7 +41,7 @@ Pune context (press-reported, verify before citing):
 - Residents allege PMC Care complaints get closed without action or feedback.
 - Emergency response exists: 112, 1091, Pune Police Buddy Cop groups. Everyday information and visible accountability do not.
 
-Report-only apps fade because nothing visibly happens to the report. SENTRA closes that loop.
+Report-only apps fade when nothing visibly happens after reporting. SENTRA closes that accountability loop.
 
 ## What SENTRA does
 
