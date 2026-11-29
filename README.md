@@ -152,7 +152,7 @@ Storage modes, chosen automatically:
 | Supabase | `VITE_SUPABASE_URL` and anon key set | shared | this browser |
 | Local | nothing configured or backend unreachable | this browser | this browser |
 
-## Condition Score
+## Condition Score model
 
 A 0–100 summary of reported conditions along a route. Higher is better. It is information for choosing between routes, never a safety guarantee.
 
