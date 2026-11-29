@@ -285,7 +285,7 @@ Measured in the product, all from one table, none of them downloads or screen ti
 └── .env.example
 ```
 
-## Roadmap
+## Product roadmap
 
 - Month 1: pilot with one campus, field-verify every help point with the ward office, Marathi voice, PWA offline tiles.
 - Month 3: institution logins and multi-tenant dashboards, user-reported confidence metric, Supabase or Postgres in production.
