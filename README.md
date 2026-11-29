@@ -7,7 +7,7 @@ Women and gender-diverse commuters report unlit lanes, broken footpaths and isol
 
 Built for the Nerds Room Impact-Driven Hackathon, problem statement PS 01 (Women · Safety & Public Spaces).
 
-> SENTRA never says a route is safe. It says "fewer reported issues". Every screen carries that disclaimer.
+> SENTRA never labels a route as safe. It reports "fewer reported issues", and every screen displays that disclaimer.
 
 ---
 
