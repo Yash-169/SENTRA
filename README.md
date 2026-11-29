@@ -84,7 +84,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 - Five simulate actions. Before and after route concern score, impact strip, corridor reduction percentage.
 - Three scripted **demo stories** with captions and Auto mode: *A 9 pm walk home*, *Fix the lane*, *Same street, different hour*. Deep links: `/twin?story=walk`, `/twin?story=fix&step=3`, `/twin?story=hour`.
 
-### Help points (`/help`)
+### Verified Help Points (`/help`)
 - Women's helplines, One Stop Centre line, 24×7 hospital, police stations and chowki, NGO helpline. Every entry shows its verification source and last-checked date. Entries without a confirmed address get no map pin. No medical advice anywhere.
 
 ### Scoreboard (`/scoreboard`)
