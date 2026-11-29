@@ -209,7 +209,7 @@ Run `npm run lint` to run `oxlint` across `src/`.
 
 All environment variables are optional; see `.env.example` for defaults.
 
-## Deploy on Render
+## Deploying on Render
 
 1. In Render choose **New +** → **Blueprint** and select this repository.
 2. `render.yaml` creates one web service: `npm ci && npm run build`, start `npm start`, health check `/api/health`.
