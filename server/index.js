@@ -21,10 +21,11 @@ let timer = null
 const save = () => { clearTimeout(timer); timer = setTimeout(() => fs.writeFileSync(FILE, JSON.stringify(db)), 50) }
 
 const CATS = new Set(['lighting', 'footpath', 'isolated', 'help_point', 'other'])
-const STATUSES = new Set(['open', 'acknowledged', 'awaiting', 'resolved'])
+const STATUSES = new Set(['open', 'acknowledged', 'awaiting', 'resolved', 'cleared'])
 const MOD = new Set(['pending', 'approved', 'dismissed'])
 const snap = (v) => +(Math.round(v / 0.001) * 0.001).toFixed(3)
-const PATCHABLE = ['status', 'status_changed_at', 'still_broken', 'reopened_count', 'confirmations', 'flags', 'moderation']
+const PATCHABLE = ['status', 'status_changed_at', 'still_broken', 'reopened_count', 'confirmations', 'flags', 'moderation', 'clear_votes']
+const CLEAR_THRESHOLD = 3
 
 const app = express()
 app.use(cors({ origin: ORIGINS.includes('*') ? true : ORIGINS }))
@@ -41,7 +42,7 @@ app.post('/api/reports', (req, res) => {
     id: `r-${crypto.randomUUID()}`,
     category, lat_cell: snap(lat), lng_cell: snap(lng),
     note: String(note).slice(0, 140),
-    status: 'open', moderation: 'pending', flags: 0, confirmations: 1,
+    status: 'open', moderation: 'pending', flags: 0, confirmations: 1, clear_votes: 0,
     created_at: new Date().toISOString(),
     expires_at: new Date(Date.now() + Math.min(90, Math.max(1, +expiryDays)) * 864e5).toISOString(),
     status_changed_at: null, still_broken: 0, reopened_count: 0,
@@ -74,6 +75,23 @@ app.post('/api/reports/:id/flag', (req, res) => {
   if (who) db.flags[key] = 1
   save()
   res.json({ flags: r.flags, queued })
+})
+
+// Clear request: citizens vote to archive a resolved report once the problem is confirmed fixed.
+// Rate-limited per client token, same as flags.
+app.post('/api/reports/:id/clear', (req, res) => {
+  const r = db.reports.find((x) => x.id === req.params.id)
+  if (!r) return res.status(404).json({ error: 'not found' })
+  if (r.status !== 'resolved') return res.status(400).json({ error: 'only resolved reports can be cleared' })
+  const who = String(req.body?.client || '').slice(0, 64)
+  const key = `clear:${r.id}:${who}`
+  if (who && db.flags[key]) return res.json({ already: true, clear_votes: r.clear_votes || 0 })
+  r.clear_votes = (r.clear_votes || 0) + 1
+  const cleared = r.clear_votes >= CLEAR_THRESHOLD
+  if (cleared) { r.status = 'cleared'; r.status_changed_at = new Date().toISOString() }
+  if (who) db.flags[key] = 1
+  save()
+  res.json({ clear_votes: r.clear_votes, cleared })
 })
 
 app.post('/api/reset', (_, res) => { db = { reports: SEED, shares: {}, flags: {} }; save(); res.json({ ok: true }) })
