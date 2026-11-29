@@ -195,7 +195,7 @@ With the backend:
 
 ```bash
 npm run server       # API on http://localhost:8787
-npm run dev          # Vite proxies /api to the server
+npm run dev          # Vite on http://localhost:5173, proxies /api to the server
 ```
 
 Production build served by the API (what Render runs):
