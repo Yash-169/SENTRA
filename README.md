@@ -118,7 +118,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 | Deploy | Render Blueprint (`render.yaml`) | One web service, health check, free tier |
 | Lint | oxlint | Fast, zero config |
 
-No paid APIs. No accounts. No AI models.
+Zero paid APIs. No user accounts required. No external AI APIs.
 
 ## Architecture
 
