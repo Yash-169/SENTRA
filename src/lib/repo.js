@@ -2,7 +2,7 @@
 // Moderation: new reports start as 'pending'. Only 'approved' reports affect routes and metrics.
 import { createClient } from '@supabase/supabase-js'
 import { SEED } from '../data/seed.js'
-import { snap, REOPEN_VOTES, FLAG_LIMIT } from './constants.js'
+import { snap, REOPEN_VOTES, FLAG_LIMIT, CLEAR_VOTES } from './constants.js'
 import { api, apiEnabled, clientId } from './api.js'
 
 const URL = import.meta.env.VITE_SUPABASE_URL
@@ -10,6 +10,7 @@ const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
 const sb = URL && KEY ? createClient(URL, KEY) : null
 const LS_KEY = 'saferoute.reports.v4'
 const FLAGGED_KEY = 'saferoute.flagged' // ids this device already flagged, so one person cannot flag twice
+const CLEARED_KEY = 'saferoute.cleared' // ids this device already voted to clear
 
 export const backendName = () => (sb ? 'Supabase' : apiEnabled() ? 'SENTRA API' : 'Local (offline)')
 
@@ -55,6 +56,7 @@ export async function addReport({ category, lat, lng, note, expiryDays }) {
     moderation: 'pending',
     flags: 0,
     confirmations: 1,
+    clear_votes: 0,
     created_at: new Date().toISOString(),
     expires_at: new Date(Date.now() + expiryDays * 864e5).toISOString(),
     status_changed_at: null,
@@ -117,9 +119,30 @@ export async function flagReport(id) {
 export const moderate = (id, decision) =>
   patch(id, decision === 'approve' ? { moderation: 'approved', flags: 0 } : { moderation: 'dismissed' })
 
+// Citizen clear request: once a report is resolved, citizens can vote to archive it from the map.
+// CLEAR_VOTES votes from different devices mark the report as 'cleared'.
+export async function clearReport(id) {
+  if (!sb && apiEnabled()) {
+    try { return await api(`/reports/${id}/clear`, { method: 'POST', body: { client: clientId() } }) } catch { /* fall through to local */ }
+  }
+  const mine = new Set(JSON.parse(localStorage.getItem(CLEARED_KEY) || '[]'))
+  if (mine.has(id)) return { already: true, cleared: false }
+  const r = (await getReports()).find((x) => x.id === id)
+  if (!r || r.status !== 'resolved') return { cleared: false }
+  const votes = (r.clear_votes || 0) + 1
+  const cleared = votes >= CLEAR_VOTES
+  await patch(id, cleared
+    ? { clear_votes: votes, status: 'cleared', status_changed_at: new Date().toISOString() }
+    : { clear_votes: votes })
+  mine.add(id)
+  localStorage.setItem(CLEARED_KEY, JSON.stringify([...mine]))
+  return { cleared, clear_votes: votes }
+}
+
 export async function resetLocal() {
   localStorage.removeItem(LS_KEY)
   localStorage.removeItem(FLAGGED_KEY)
+  localStorage.removeItem(CLEARED_KEY)
   if (!sb && apiEnabled()) { try { await api('/reset', { method: 'POST' }) } catch { /* ignore */ } }
 }
 
