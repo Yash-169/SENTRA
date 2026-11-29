@@ -31,7 +31,7 @@ Built for the Nerds Room Impact-Driven Hackathon (PS 01: Women · Safety & Publi
 
 ---
 
-## The problem
+## Problem statement
 
 Women make a calculation every evening: which lane, which hour, which exit. They make it with no reliable information about lighting, footpaths or where help is. Existing safety apps wait for an emergency and offer a panic button. They do nothing for the ordinary 9 pm walk, and nothing fixes the street.
 
