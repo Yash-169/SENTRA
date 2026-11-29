@@ -49,6 +49,8 @@ const STRINGS = {
     pocket: 'Pocket card', navigate: 'Navigate in Google Maps', navigate_note: "Opens Google Maps walking directions through this route's checkpoints.",
     end_journey: 'End journey',
     out_of: 'out of 100', minutes: 'minutes', km: 'kilometres', spoken_disclaimer: 'This is community information, not a safety guarantee.',
+    clear_report: 'Problem solved? Request clear', clear_voted: 'Clear vote recorded.', clear_done: 'Report cleared and archived from the map.',
+    clear_already: 'You already voted to clear this report.', clear_note: 'Once enough people confirm the problem is fixed, this report is archived.',
   },
   hi: {
     nav_home: 'होम', nav_map: 'नक्शा', nav_help: 'मदद केंद्र', nav_board: 'जवाबदेही', nav_dash: 'संस्था', nav_about: 'जानकारी',
@@ -90,6 +92,8 @@ const STRINGS = {
     pocket: 'पॉकेट कार्ड', navigate: 'Google Maps में नेविगेट करें', navigate_note: 'इस रास्ते के चेकपॉइंट से होकर Google Maps पैदल दिशा खुलती है।',
     end_journey: 'यात्रा समाप्त करें',
     out_of: '100 में से', minutes: 'मिनट', km: 'किलोमीटर', spoken_disclaimer: 'यह समुदाय की जानकारी है, सुरक्षा की गारंटी नहीं।',
+    clear_report: 'समस्या हल? साफ़ करने का अनुरोध', clear_voted: 'साफ़ करने का वोट दर्ज।', clear_done: 'रिपोर्ट नक्शे से हटा दी गई।',
+    clear_already: 'आपने पहले ही इसे साफ़ करने का वोट दिया है।', clear_note: 'जब पर्याप्त लोग पुष्टि करेंगे कि समस्या ठीक है, यह रिपोर्ट संग्रहीत हो जाएगी।',
   },
   mr: {
     nav_home: 'मुख्य', nav_map: 'नकाशा', nav_help: 'मदत केंद्रे', nav_board: 'उत्तरदायित्व', nav_dash: 'संस्था', nav_about: 'माहिती',
@@ -131,6 +135,8 @@ const STRINGS = {
     pocket: 'पॉकेट कार्ड', navigate: 'Google Maps मध्ये मार्गदर्शन', navigate_note: 'या मार्गाच्या चेकपॉइंटमधून Google Maps पायी दिशा उघडते.',
     end_journey: 'प्रवास संपवा',
     out_of: '100 पैकी', minutes: 'मिनिटे', km: 'किलोमीटर', spoken_disclaimer: 'ही समुदायाची माहिती आहे, सुरक्षिततेची हमी नाही.',
+    clear_report: 'समस्या सुटली? हटवण्याचा विनंती करा', clear_voted: 'हटवण्याचे मत नोंदवले.', clear_done: 'तक्रार नकाशावरून हटवली.',
+    clear_already: 'तुम्ही आधीच हटवण्याचे मत दिले आहे.', clear_note: 'पुरेसे लोक पुष्टी करतील की समस्या सोडवली, तेव्हा ही तक्रार संग्रहित होईल.',
   },
 }
 
