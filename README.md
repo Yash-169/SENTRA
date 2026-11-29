@@ -182,8 +182,6 @@ Base weights shift between day and night. "Prioritise" chips multiply a factor b
 
 ## Run locally
 
-Requires Node.js 20+.
-
 ```bash
 git clone https://github.com/yashloop01/SENTRA.git
 cd SENTRA
@@ -195,7 +193,7 @@ With the backend:
 
 ```bash
 npm run server       # API on http://localhost:8787
-npm run dev          # Vite on http://localhost:5173, proxies /api to the server
+npm run dev          # Vite proxies /api to the server
 ```
 
 Production build served by the API (what Render runs):
@@ -204,8 +202,6 @@ Production build served by the API (what Render runs):
 npm run build
 npm start            # http://localhost:8787
 ```
-
-Run `npm run lint` to check code quality with `oxlint`.
 
 Environment variables are all optional. See `.env.example`.
 
@@ -293,4 +289,4 @@ Measured in the product, all from one table, none of them downloads or screen ti
 
 ---
 
-Built in Pune for safer everyday journeys. Sample data only. Not a safety guarantee.
+Built in Pune. Sample data only. Not a safety guarantee.
