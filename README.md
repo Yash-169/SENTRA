@@ -65,7 +65,7 @@ Most safety-map tools stop at pin drops. SENTRA targets the specific gap observe
 
 ## Features
 
-### Map (`/map`)
+### Interactive Map (`/map`)
 - Preset Pune origins and destinations (MIT-WPU, Cummins, SNDT, Fergusson, Vanaz, Nal Stop, Garware, Deccan). Up to three walking alternatives from OSRM.
 - **Condition Score** ring on each route card with five factor pills: lighting, active areas, accessible transport, step-free footpath, help points. "Prioritise" chips reweight the score.
 - "Leaving at" time picker. Night and day badges.
