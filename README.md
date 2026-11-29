@@ -293,4 +293,4 @@ Measured in the product, all from one table, none of them downloads or screen ti
 
 ---
 
-Built in Pune. Sample data only. Not a safety guarantee.
+Built in Pune for safer everyday journeys. Sample data only. Not a safety guarantee.
