@@ -15,7 +15,7 @@ export default function ScoreboardPage() {
     const mine = reports.filter((r) => r.category !== 'help_point' && wardOf(r.lat_cell, r.lng_cell).id === w.id)
     const active = mine.filter(isActive)
     const open = active.filter((r) => !FIXED.has(r.status))
-    const resolved = mine.filter((r) => r.status === 'resolved' && r.status_changed_at)
+    const resolved = mine.filter((r) => (r.status === 'resolved' || r.status === 'cleared') && r.status_changed_at)
     const tta = resolved.map((r) => daysBetween(r.created_at, r.status_changed_at)).sort((a, b) => a - b)
     const median = tta.length ? tta[Math.floor(tta.length / 2)] : null
     const oldest = open.length ? Math.max(...open.map((r) => daysBetween(r.created_at, new Date()))) : 0
